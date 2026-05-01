@@ -1,0 +1,2337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИИСОТ — Искусственный интеллект в охране труда</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --accent: #64ffda;
+            --accent-dark: #00a8cc;
+            --bg: #0a0a0a;
+            --bg-light: #1a1a2e;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --text: #ffffff;
+            --text-secondary: #a8b2d1;
+            --text-muted: #8892b0;
+            --success: #2ed573;
+            --warning: #ff7730;
+            --error: #ff4757;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        .home-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero {
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 119, 48, 0.2) 0%, transparent 50%),
+                linear-gradient(135deg, var(--bg) 0%, var(--bg-light) 100%);
+            padding: 80px 40px 60px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(100, 255, 218, 0.1);
+            color: var(--accent);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero h2 {
+            font-size: 1.8rem;
+            color: var(--accent);
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .hero-description {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .author-info {
+            background: rgba(100, 255, 218, 0.05);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            border-radius: 16px;
+            padding: 20px 30px;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .author-info strong {
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 8px;
+        }
+
+        .lessons-section {
+            flex: 1;
+            padding: 60px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: var(--text);
+            text-align: center;
+        }
+
+        .progress-bar-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 30px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .progress-track {
+            flex: 1;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-dark) 100%);
+            border-radius: 5px;
+            transition: width 0.6s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+            min-width: 50px;
+            text-align: right;
+        }
+
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .lesson-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lesson-card:hover:not(.locked) {
+            transform: translateY(-5px);
+            border-color: rgba(100, 255, 218, 0.3);
+            box-shadow: 0 10px 40px rgba(100, 255, 218, 0.1);
+        }
+
+        .lesson-card.locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+            filter: grayscale(0.5);
+        }
+
+        .lesson-card.completed {
+            border-color: rgba(46, 213, 115, 0.3);
+            background: rgba(46, 213, 115, 0.03);
+        }
+
+        .lesson-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            font-weight: 800;
+            color: rgba(100, 255, 218, 0.1);
+            line-height: 1;
+        }
+
+        .lesson-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .status-available {
+            background: rgba(100, 255, 218, 0.1);
+            color: var(--accent);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            animation: pulse 2s infinite;
+        }
+
+        .status-locked {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        .status-completed {
+            background: rgba(46, 213, 115, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(46, 213, 115, 0.2);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .lesson-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .lesson-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .lesson-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .lesson-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .lesson-page {
+            display: none;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        .lesson-header {
+            background: linear-gradient(135deg, var(--bg) 0%, var(--bg-light) 100%);
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 8px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        .lesson-title-bar {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .lesson-progress {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lesson-progress-track {
+            width: 150px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .lesson-progress-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .slide-container {
+            flex: 1;
+            padding: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .slide {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide h2 {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: var(--text);
+        }
+
+        .slide h3 {
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin: 25px 0 15px;
+        }
+
+        .slide p, .slide li {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+        }
+
+        .slide ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 15px 0;
+        }
+
+        .slide ul li {
+            padding-left: 24px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .slide ul li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .content-block {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px;
+        }
+
+        .content-block h4 {
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(255, 119, 48, 0.1) 0%, rgba(255, 119, 48, 0.05) 100%);
+            border-left: 4px solid var(--warning);
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            margin: 20px 0;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .prompt-box {
+            background: #1e1e2e;
+            border-radius: 12px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            margin: 15px 0;
+            color: var(--text);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .example-box {
+            background: rgba(46, 213, 115, 0.05);
+            border: 1px solid rgba(46, 213, 115, 0.2);
+            border-radius: 16px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .example-box h4 {
+            color: var(--success);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .example-box .task-desc {
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .example-box .action-desc {
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .example-box .result-desc {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .ai-tool-tag {
+            display: inline-block;
+            background: rgba(100, 255, 218, 0.1);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 5px 5px 5px 0;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+        }
+
+        .slide-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            position: sticky;
+            bottom: 0;
+            background: var(--bg);
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: var(--bg);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(100, 255, 218, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        .btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .practice-section {
+            display: none;
+            padding: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .practice-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .practice-section h2 {
+            color: var(--accent);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .practice-section .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .practice-task-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .practice-task-box h4 {
+            color: var(--warning);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .practice-task-box ol {
+            padding-left: 20px;
+            color: var(--text-secondary);
+            line-height: 2;
+        }
+
+        .practice-task-box li {
+            margin-bottom: 8px;
+        }
+
+        .answer-area {
+            margin-bottom: 25px;
+        }
+
+        .answer-area label {
+            display: block;
+            color: var(--text);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .answer-area textarea {
+            width: 100%;
+            min-height: 200px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 1rem;
+            line-height: 1.6;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        .answer-area textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .answer-area textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .hint-box {
+            background: rgba(100, 255, 218, 0.05);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .hint-box h4 {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .hint-box p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .final-page {
+            display: none;
+            min-height: 100vh;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            background: 
+                radial-gradient(circle at 50% 50%, rgba(100, 255, 218, 0.1) 0%, transparent 70%),
+                linear-gradient(135deg, var(--bg) 0%, var(--bg-light) 100%);
+        }
+
+        .final-page.active {
+            display: flex;
+        }
+
+        .final-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+
+        .final-page h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .final-page .lead {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .final-stats {
+            display: flex;
+            gap: 40px;
+            margin: 30px 0;
+        }
+
+        .final-stat {
+            text-align: center;
+        }
+
+        .final-stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+        }
+
+        .final-stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .motivation-quote {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 30px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 1.2rem;
+            color: var(--text);
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        .motivation-quote .author {
+            margin-top: 15px;
+            font-style: normal;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--bg-light);
+            border: 1px solid var(--error);
+            color: var(--error);
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-weight: 500;
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero h2 { font-size: 1.3rem; }
+            .stats-row { flex-direction: column; gap: 20px; }
+            .content-grid { grid-template-columns: 1fr; }
+            .lesson-header { flex-direction: column; gap: 10px; padding: 15px; }
+            .slide-container { padding: 20px; }
+            .lessons-grid { grid-template-columns: 1fr; }
+            .final-stats { flex-direction: column; gap: 20px; }
+        }
+
+        .hidden { display: none !important; }
+
+        .practice-section.active { display: block; }
+        .lesson-page.active { display: flex; }
+        .final-page.active { display: flex; }
+    </style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<div class="home-page" id="homePage">
+    <div class="hero">
+        <div class="hero-badge">Онлайн-курс</div>
+        <h1>ИИСОТ</h1>
+        <h2>Искусственный интеллект в охране труда и безопасности: от рутины к стратегии</h2>
+
+        <div class="author-info">
+            <strong>👤 Автор курса: Станислав Белинский</strong><br>
+            Практикующий эксперт по применению ИИ в сфере охраны труда и промышленной безопасности.<br>
+            Курс разработан на основе реального опыта внедрения нейросетей в работу специалистов по ОТ.<br>
+            <em>Все инструменты курса — бесплатные или имеют бесплатный тариф, доступны в России.</em>
+        </div>
+
+        <p class="hero-description">
+            Научитесь получать предсказуемый результат и экономить до 15 часов в неделю. 
+            7 уроков с практикой для специалистов по охране труда и руководителей.
+        </p>
+        <div class="stats-row">
+            <div class="stat-item">
+                <span class="stat-number">7</span>
+                <div class="stat-label">уроков с практикой</div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">15+</span>
+                <div class="stat-label">часов экономии в неделю</div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">30</span>
+                <div class="stat-label">минут на урок</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lessons-section">
+        <h2 class="section-title">Программа курса</h2>
+
+        <div class="progress-bar-container">
+            <div class="progress-track">
+                <div class="progress-fill" id="globalProgress"></div>
+            </div>
+            <span class="progress-text" id="globalProgressText">0%</span>
+        </div>
+
+        <div class="lessons-grid" id="lessonsGrid">
+        </div>
+    </div>
+</div>
+
+<div class="lesson-page" id="lessonPage">
+    <div class="lesson-header">
+        <button class="back-btn" onclick="goHome()">← На главную</button>
+        <div class="lesson-title-bar" id="lessonTitleBar">Урок 1</div>
+        <div class="lesson-progress">
+            <div class="lesson-progress-track">
+                <div class="lesson-progress-fill" id="lessonProgressFill"></div>
+            </div>
+            <span id="lessonProgressText">1/8</span>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slideContainer">
+    </div>
+
+    <div class="practice-section" id="practiceSection">
+        <h2>Практическое задание</h2>
+        <p class="subtitle">Выполните задание и вставьте результат в поле ниже, чтобы открыть следующий урок</p>
+
+        <div class="practice-task-box" id="practiceTaskBox">
+        </div>
+
+        <div class="hint-box">
+            <h4>💡 Совет</h4>
+            <p>Вы можете использовать любой ИИ-инструмент (GigaChat, YandexGPT, DeepSeek) для выполнения задания. Главное — применить знания из урока.</p>
+        </div>
+
+        <div class="answer-area">
+            <label for="practiceAnswer">Ваше решение:</label>
+            <textarea id="practiceAnswer" placeholder="Вставьте сюда ваше практическое задание..."></textarea>
+        </div>
+
+        <button class="btn btn-primary" onclick="submitPractice()">Завершить урок</button>
+    </div>
+
+    <div class="slide-nav" id="slideNav">
+        <button class="btn btn-secondary" id="prevSlideBtn" onclick="changeSlide(-1)">← Назад</button>
+        <button class="btn btn-primary" id="nextSlideBtn" onclick="changeSlide(1)">Вперёд →</button>
+    </div>
+</div>
+
+<div class="final-page" id="finalPage">
+    <div class="final-icon">🏆</div>
+    <h1>Курс пройден!</h1>
+    <p class="lead">
+        Вы освоили искусственный интеллект для охраны труда. 
+        Теперь в вашем арсенале — метод СТАБС, автоматизация документов, 
+        визуальные материалы и финансовый анализ.
+    </p>
+
+    <div class="final-stats">
+        <div class="final-stat">
+            <span class="final-stat-number">7/7</span>
+            <div class="final-stat-label">уроков пройдено</div>
+        </div>
+        <div class="final-stat">
+            <span class="final-stat-number">7</span>
+            <div class="final-stat-label">практических заданий</div>
+        </div>
+        <div class="final-stat">
+            <span class="final-stat-number">15+</span>
+            <div class="final-stat-label">часов экономии в неделю</div>
+        </div>
+    </div>
+
+    <div class="motivation-quote">
+        «Безопасность — это не пункт в бюджете, а инвестиция в людей. 
+        С ИИ вы тратите меньше времени на рутину и больше — на то, что действительно защищает жизни.
+        Вы уже не просто специалист по охране труда. Вы — стратегический партнёр бизнеса.»
+        <div class="author">— Станислав Белинский, автор курса ИИСОТ</div>
+    </div>
+
+    <button class="btn btn-primary" onclick="location.reload()">Пройти курс заново</button>
+
+    <div class="confetti-container" id="confettiContainer"></div>
+</div>
+
+<script>
+const lessonsData = [
+    {
+        id: 1,
+        title: "Основы ИИ в охране труда",
+        description: "Как работает ИИ, почему ошибается, конфиденциальность, обзор инструментов и первый промпт.",
+        duration: "30 мин",
+        slides: [
+            {
+                title: "Как нейросети «думают»",
+                content: `
+                    <div class="content-grid">
+                        <div class="content-block">
+                            <h4>Принцип работы</h4>
+                            <p>ИИ не понимает смысл — предсказывает вероятные слова на основе шаблонов. Работает по статистике, а не по логике.</p>
+                        </div>
+                        <div class="content-block">
+                            <h4>Галлюцинации</h4>
+                            <p>Уверенные, но неверные ответы. Вымышленные статьи ТК РФ, несуществующие ГОСТы, фальшивые приказы.</p>
+                        </div>
+                    </div>
+                    <div class="highlight-box">⚠️ Критически важно: ИИ может звучать убедительно, но проверять факты должен человек</div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Проверить актуальность ссылки на статью ТК РФ в проекте приказа</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> Запрашиваем у GigaChat проверку номера статьи и её действующей редакции с указанием даты последних изменений</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Подтверждение актуальности или указание на то, что статья изменена/отменена, с датой изменения</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">GigaChat (бесплатно)</span>
+                            <span class="ai-tool-tag">YandexGPT (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Почему ИИ ошибается в охране труда",
+                content: `
+                    <div class="content-grid">
+                        <div class="content-block">
+                            <h4>Устаревшие данные</h4>
+                            <p>Обучающие данные имеют «дату окончания срока годности». Изменения в законодательстве ИИ может не знать.</p>
+                        </div>
+                        <div class="content-block">
+                            <h4>Общие ответы</h4>
+                            <p>Отсутствие учёта отраслевой специфики. Шаблон вместо конкретики. Риск для жизни работников.</p>
+                        </div>
+                    </div>
+                    <div class="highlight-box">💡 Правило: ИИ — помощник, не замена эксперту. Всегда перепроверяйте критически важную информацию</div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Уточнить требования к высоте ограждений для строительных лесов</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> Просим DeepSeek найти конкретные требования ГОСТ 27321-2018 и СП 48.13330.2019, указывая минимальную высоту ограждений</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Точные цифры из нормативов с номерами пунктов, но обязательно перепроверяем по официальным текстам</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">DeepSeek (бесплатно)</span>
+                            <span class="ai-tool-tag">GigaChat (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Конфиденциальность: что можно и нельзя",
+                content: `
+                    <div class="content-grid">
+                        <div class="content-block">
+                            <h4 style="color: var(--error)">❌ Нельзя загружать</h4>
+                            <ul>
+                                <li>Персональные данные работников</li>
+                                <li>Протоколы расследований НС</li>
+                                <li>Коммерческая тайна</li>
+                                <li>Детали производственных процессов</li>
+                            </ul>
+                        </div>
+                        <div class="content-block">
+                            <h4 style="color: var(--success)">✅ Можно загружать</h4>
+                            <ul>
+                                <li>Обезличенные описания</li>
+                                <li>Общие вопросы по нормативам</li>
+                                <li>Публичные тексты законов</li>
+                                <li>Гипотетические сценарии</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p><strong>Техника обезличивания:</strong> вместо «Иванов получил травму 15.03.2024» используйте «Работник получил травму при работе с листогибом. Какие нарушения типичны?»</p>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Проанализировать типичные нарушения при работе с листогибом без раскрытия персональных данных</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> Формулируем запрос в обезличенной форме через YandexGPT: «Какие типичные нарушения техники безопасности допускаются при работе на листогибочном прессе?»</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Список типовых нарушений без упоминания конкретных лиц или дат, пригодный для внутреннего анализа</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">YandexGPT (бесплатно)</span>
+                            <span class="ai-tool-tag">GigaChat (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Обзор инструментов",
+                content: `
+                    <div class="content-grid">
+                        <div class="content-block">
+                            <h4>GigaChat</h4>
+                            <p>Широкие возможности, хорошая логика. Требует проверки актуальности данных. Бесплатный тариф доступен после регистрации на gigachat.ru. Особенно силён в юридических и деловых текстах.</p>
+                        </div>
+                        <div class="content-block">
+                            <h4>YandexGPT</h4>
+                            <p>Лучшее понимание российского законодательства. Работа с русским языком, доступен в РФ бесплатно через ya.ru/ai. Простой и понятный интерфейс.</p>
+                        </div>
+                        <div class="content-block">
+                            <h4>DeepSeek</h4>
+                            <p>Глубокий анализ документов. «Цепочка мыслей», большой контекст. Полностью бесплатен, работает в России без VPN через chat.deepseek.com. Силён в коде и аналитике.</p>
+                        </div>
+                        <div class="content-block">
+                            <h4>Kandinsky / Шедеврум</h4>
+                            <p>Российские нейросети для генерации изображений. Полностью бесплатны, работают без VPN. Kandinsky — от Сбера, Шедеврум — от Яндекса. Обе понимают русский язык.</p>
+                        </div>
+                    </div>
+                    <div class="highlight-box">💡 Для задач охраны труда в РФ начинайте с GigaChat или YandexGPT — лучше разбираются в отечественных нормативных актах</div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Найти актуальные изменения в Правилах по электробезопасности</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> Используем GigaChat с запросом: «Какие изменения внесены в Правила по электробезопасности № 328н за последний год?»</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Перечень изменений с датами, но обязательно сверяем с официальным сайтом Ростехнадзора</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">GigaChat (бесплатно)</span>
+                            <span class="ai-tool-tag">YandexGPT (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Первый промпт: разбор ошибок",
+                content: `
+                    <div class="content-grid">
+                        <div class="content-block">
+                            <h4 style="color: var(--error)">Плохой промпт</h4>
+                            <div class="prompt-box" style="border-color: var(--error); color: var(--text-secondary);">«Напиши инструкцию по охране труда для электромонтёра»</div>
+                            <p>Результат: шаблонный текст с устаревшими нормами</p>
+                        </div>
+                        <div class="content-block">
+                            <h4 style="color: var(--success)">Хороший промпт</h4>
+                            <div class="prompt-box">Роль: Ты — методист по охране труда с 10-летним стажем
+Контекст: Работа на высоте до 5 м, напряжение до 1000 В
+Задача: Составь инструкцию по охране труда
+Требования: С учётом Правил по электробезопасности № 328н
+Формат: Структура — опасности → требования → средства защиты</div>
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Составить промпт для проверки соответствия инструкции требованиям Правил № 328н</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> Загружаем текст инструкции в DeepSeek и просим проанализировать соответствие конкретным пунктам Правил</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Таблицу несоответствий с указанием конкретных пунктов нормативного акта и рекомендациями по доработке</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">DeepSeek (бесплатно)</span>
+                            <span class="ai-tool-tag">GigaChat (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            }
+        ],
+        practice: {
+            title: "Исправь промпт",
+            task: `
+                <p><strong>Ситуация:</strong> Специалист получил от ИИ шаблонную инструкцию с устаревшими нормами. Исходный запрос: «Напиши инструкцию по охране труда для электромонтёра»</p>
+                <ol>
+                    <li>Проанализируйте, почему ответ получился некачественным</li>
+                    <li>Перепишите промпт по правилам (роль → контекст → задача → ограничения)</li>
+                    <li>Укажите конкретику: работа на высоте, напряжение, нормативные акты</li>
+                    <li>Определите 2-3 момента, которые всё равно требуют ручной проверки</li>
+                </ol>
+            `
+        }
+    },
+    {
+        id: 2,
+        title: "Метод «СТАБС» — предсказуемый результат",
+        description: "Авторский метод, который исключает галлюцинации и даёт юридически точные документы.",
+        duration: "30 мин",
+        slides: [
+            {
+                title: "Что такое метод СТАБС",
+                content: `
+                    <p style="font-size: 1.1rem; margin-bottom: 20px;">Стандартные промпты дают непредсказуемые результаты. Метод СТАБС — структурированный подход, который исключает галлюцинации и гарантирует соответствие нормативным требованиям.</p>
+                    <div class="content-grid">
+                        <div class="content-block"><h4>С</h4><p><strong>Специалист</strong><br>Определяем роль ИИ: методист, юрист, инженер по ОТ с конкретным стажем</p></div>
+                        <div class="content-block"><h4>Т</h4><p><strong>Техзадание</strong><br>Чёткое описание задачи: что именно нужно создать</p></div>
+                        <div class="content-block"><h4>А</h4><p><strong>Алгоритм</strong><br>Пошаговый порядок выполнения работы</p></div>
+                        <div class="content-block"><h4>Б</h4><p><strong>Барьеры</strong><br>Запреты и ограничения: что нельзя делать</p></div>
+                        <div class="content-block"><h4>С</h4><p><strong>Структура</strong><br>Формат выходного документа: разделы, нумерация</p></div>
+                    </div>
+                    <div class="highlight-box">⚠️ Пропуск любого компонента = риск галлюцинаций и юридических ошибок</div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Составить должностную инструкцию специалиста по охране труда</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> Применяем метод СТАБС в GigaChat: указываем роль (методист по ОТ), техзадание (должностная инструкция), алгоритм (функции → обязанности → права), барьеры (только действующие ТК РФ), структуру (разделы 1-5)</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Структурированный документ с чётким разделением обязанностей, соответствующий ТК РФ, готовый к адаптации под конкретное предприятие</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">GigaChat (бесплатно)</span>
+                            <span class="ai-tool-tag">YandexGPT (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Разбор компонентов",
+                content: `
+                    <div class="content-grid">
+                        <div class="content-block">
+                            <h4>С — Специалист</h4>
+                            <p>Не «помощник», а конкретная роль. «Методист по ОТ с 10-летним стажем». Чем точнее — тем точнее ответ.</p>
+                        </div>
+                        <div class="content-block">
+                            <h4>Т — Техзадание</h4>
+                            <p>Конкретика вместо общих фраз. Вид документа, объект, отраслевая специфика.</p>
+                        </div>
+                        <div class="content-block">
+                            <h4>А — Алгоритм</h4>
+                            <p>Шаг 1: анализ исходных данных<br>Шаг 2: определение рисков<br>Шаг 3: подбор нормативов<br>Шаг 4: формулировка требований</p>
+                        </div>
+                        <div class="content-block">
+                            <h4>Б — Барьеры</h4>
+                            <p>Только действующие нормативы. Без ссылок на устаревшие ГОСТы. Не придумывать требования. Указывать неуверенность.</p>
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Подготовить перечень опасных факторов для рабочего места сварщика</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> В YandexGPT задаём алгоритм: 1) Определить вид сварки (дуговая/полуавтомат), 2) Перечислить физические факторы, 3) Химические факторы, 4) Психофизиологические. Барьер: только ГОСТ 12.0.003-2015</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Классифицированный перечень опасных факторов по группам с указанием конкретных источников (ультрафиолет, инфракрасное излучение, аэрозоли и т.д.)</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">YandexGPT (бесплатно)</span>
+                            <span class="ai-tool-tag">DeepSeek (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Полный пример промпта СТАБС",
+                content: `
+                    <div class="prompt-box">[С] Специалист:
+Ты — ведущий методист по охране труда с 12-летним стажем в энергетике.
+
+[Т] Техзадание:
+Составь инструкцию для электромонтёра по обслуживанию ТП 10/0,4 кВ.
+
+[А] Алгоритм:
+1. Определи опасные факторы
+2. Установи требования к квалификации
+3. Опиши порядок подготовки рабочего места
+4. Установи требования безопасности
+5. Определи действия при авариях
+
+[Б] Барьеры:
+- Используй только действующие нормативы (Правила № 328н)
+- Если не уверен — укажи явно
+- Не придумывай требования
+
+[С] Структура:
+1. Общие требования
+2. Требования перед началом работы
+3. Требования при выполнении
+4. Требования в аварийных ситуациях
+5. Ответственность</div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Составить акт оценки профессиональных рисков для рабочего места оператора котельной</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> Используем полный промпт СТАБС в GigaChat, указывая специалиста (инженер по ОТ с опытом в ТЭК), техзадание (акт оценки рисков), алгоритм (идентификация → анализ → оценка → мероприятия), барьеры (Методические рекомендации Минтруда 2022), структуру (таблица: фактор → последствие → мера → срок)</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Заполненный акт оценки профессиональных рисков с конкретными значениями уровней риска и приоритетными мероприятиями</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">GigaChat (бесплатно)</span>
+                            <span class="ai-tool-tag">DeepSeek (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Как передавать большие документы",
+                content: `
+                    <div class="content-grid">
+                        <div class="content-block">
+                            <h4>Метод 1: Chunking (по частям)</h4>
+                            <ul>
+                                <li>Разбейте документ на логические блоки</li>
+                                <li>Загружайте по одному блоку</li>
+                                <li>Давайте контекст: «это раздел 3 из 5»</li>
+                                <li>В конце запросите сводку</li>
+                            </ul>
+                        </div>
+                        <div class="content-block">
+                            <h4>Метод 2: Извлечение ключевого</h4>
+                            <ul>
+                                <li>Сначала извлеките ключевые пункты</li>
+                                <li>Загружайте только релевантные части</li>
+                                <li>Указывайте источник фрагмента</li>
+                                <li>Просите работать с цитатами</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="highlight-box">⚠️ Не загружайте весь акт проверки целиком. Разбивайте по разделам: нарушения, мероприятия, сроки</div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Проанализировать протокол проверки ГИТ на 15 страниц</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> В DeepSeek загружаем по частям: сначала раздел с выявленными нарушениями, затем раздел с требованиями. Для каждой части указываем: «Это часть 1 из 3 — выявленные нарушения»</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Структурированный анализ с группировкой нарушений по категориям и предварительным планом мероприятий</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">DeepSeek (бесплатно)</span>
+                            <span class="ai-tool-tag">GigaChat (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            }
+        ],
+        practice: {
+            title: "Создаём промпт для инструкции по ОТ",
+            task: `
+                <p><strong>Ситуация:</strong> Вам нужно разработать инструкцию по охране труда для оператора котельной (паровые котлы ДЕ-25, давление 1,4 МПа, работа с горючим газом).</p>
+                <ol>
+                    <li>Заполните каждый компонент СТАБС (С, Т, А, Б, С)</li>
+                    <li>Укажите конкретные нормативные акты для котельной</li>
+                    <li>Опишите барьеры, которые предотвратят галлюцинации</li>
+                </ol>
+            `
+        }
+    },
+    {
+        id: 3,
+        title: "Инструкции и документы за минуты",
+        description: "Создание инструкций по ОТ под ключ, программа вводного инструктажа, ответ на предписание ГИТ.",
+        duration: "30 мин",
+        slides: [
+            {
+                title: "Скорость создания документов",
+                content: `
+                    <div class="content-grid">
+                        <div class="content-block" style="text-align: center;">
+                            <div style="font-size: 3rem; color: var(--accent); font-weight: 800;">3-5 мин</div>
+                            <p>Инструкция по ОТ</p>
+                        </div>
+                        <div class="content-block" style="text-align: center;">
+                            <div style="font-size: 3rem; color: var(--accent); font-weight: 800;">5 мин</div>
+                            <p>Программа инструктажа</p>
+                        </div>
+                        <div class="content-block" style="text-align: center;">
+                            <div style="font-size: 3rem; color: var(--accent); font-weight: 800;">10 мин</div>
+                            <p>Ответ на предписание ГИТ</p>
+                        </div>
+                    </div>
+                    <p style="margin-top: 20px;">ИИ берёт на себя рутину: формулировки, структуру, поиск норм. Специалист сохраняет контроль: проверка, адаптация, утверждение.</p>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Создать инструкцию по охране труда для новой профессии — оператор автоматической линии упаковки</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> В GigaChat формулируем запрос с указанием: тип оборудования (автоматическая линия), опасные зоны (зона подачи, зона запайки), СИЗ (перчатки, очки, халат), нормативы (ГОСТ 12.3.002-75)</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Готовый проект инструкции с разделами: общие требования, подготовка к работе, безопасность при эксплуатации, действия при аварии. Требует адаптации под конкретное оборудование.</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">GigaChat (бесплатно)</span>
+                            <span class="ai-tool-tag">YandexGPT (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Инструкции по ОТ под ключ",
+                content: `
+                    <div class="content-grid">
+                        <div class="content-block">
+                            <h4>🔥 Сварщик</h4>
+                            <p>Дуговая сварка, резка металла, работа с баллонами. Указать: группа по электробезопасности, класс сварочных работ, вентиляция.</p>
+                        </div>
+                        <div class="content-block">
+                            <h4>🏗️ Стропальщик</h4>
+                            <p>Грузоподъёмные работы, стропы, краны. Указать: грузоподъёмность, высота, типы строп, Правила ППР.</p>
+                        </div>
+                        <div class="content-block">
+                            <h4>⚙️ Оператор</h4>
+                            <p>Производственная линия, станки. Указать: тип оборудования, опасные зоны, блокировки, СИЗ.</p>
+                        </div>
+                    </div>
+                    <div class="prompt-box">Роль: Методист по ОТ с опытом в [отрасль]
+Задача: Составить инструкцию по ОТ для [профессия]
+Условия: [конкретное оборудование/процесс]
+Нормативы: [перечень ГОСТ, Правил]
+Структура: Общие → Подготовка → Выполнение → Аварии</div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Составить инструкцию для электрогазосварщика с учётом работы в закрытых пространствах</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> В YandexGPT указываем: профессия (электрогазосварщик 4-го разряда), специфика (сварка внутри резервуаров), дополнительные риски (недостаток кислорода, скопление газов), нормативы (Правила по газоопасным работам)</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Расширенная инструкция с разделами по подготовке закрытого пространства (продувка, проветривание), контролю состава воздуха, использованию СИЗД (самоспасатели)</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">YandexGPT (бесплатно)</span>
+                            <span class="ai-tool-tag">GigaChat (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Программа вводного инструктажа",
+                content: `
+                    <div class="content-grid">
+                        <div class="content-block">
+                            <h4>Структура программы</h4>
+                            <ul>
+                                <li>Общие положения (цель, ответственные)</li>
+                                <li>Опасные факторы на предприятии</li>
+                                <li>Правила поведения на территории</li>
+                                <li>Порядок действий при ЧС</li>
+                                <li>Использование СИЗ</li>
+                            </ul>
+                        </div>
+                        <div class="content-block">
+                            <h4>Быстрый промпт</h4>
+                            <p>Задача: Составить программу вводного инструктажа. Контекст: [тип предприятия]. Особенности: [специфические риски]. Формат: таблица (раздел, содержание, время, ответственный).</p>
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Разработать программу вводного инструктажа для химического предприятия</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> В DeepSeek запрашиваем таблицу: столбцы — № п/п, раздел, содержание, время, форма проведения, ответственный. Указываем специфику: работа с токсичными веществами, зоны химической опасности, СИЗ для химической защиты</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Программа на 8-12 часов с разделами: общие положения, опасные факторы (химические, физические), правила поведения в зонах химической опасности, действия при аварии (химическое заражение), СИЗ, пожарная безопасность, экзамен</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">DeepSeek (бесплатно)</span>
+                            <span class="ai-tool-tag">GigaChat (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Ответ на предписание ГИТ",
+                content: `
+                    <div class="content-grid">
+                        <div class="content-block">
+                            <h4>Шаг 1: Анализ предписания</h4>
+                            <ul>
+                                <li>Загрузите текст предписания в ИИ</li>
+                                <li>Попросите выделить каждое нарушение отдельно</li>
+                                <li>Запросите соответствие нормативным актам</li>
+                            </ul>
+                        </div>
+                        <div class="content-block">
+                            <h4>Шаг 2: Формирование ответа</h4>
+                            <ul>
+                                <li>Создайте таблицу: Нарушение → Мероприятие → Срок → Ответственный</li>
+                                <li>Сгенерируйте проект письма в ГИТ</li>
+                                <li>Проверьте форму ответа</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="highlight-box">⚠️ ИИ помогает структурировать ответ, но нормативные ссылки и сроки должны проверять эксперты</div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Подготовить ответ на предписание ГИТ с 5 нарушениями</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> В GigaChat загружаем текст предписания по частям (нарушения, требования). Просим: 1) Выделить каждое нарушение, 2) Указать нормативный акт, 3) Предложить мероприятие, 4) Определить ответственного и срок</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Таблицу с 5 строками: нарушение, ссылка на норму, мероприятие, ответственный, срок. Плюс проект письма-ответа в ГИТ с правильной формой обращения</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">GigaChat (бесплатно)</span>
+                            <span class="ai-tool-tag">YandexGPT (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            }
+        ],
+        practice: {
+            title: "Три документа за 15 минут",
+            task: `
+                <p><strong>Ситуация:</strong> Вы — специалист по ОТ на складе логистического центра. Поступило предписание ГИТ с 3 нарушениями.</p>
+                <ol>
+                    <li><strong>Инструкция (5 мин):</strong> Создайте инструкцию для стропальщика (г/п 5 т, работа с кран-балкой)</li>
+                    <li><strong>Программа (5 мин):</strong> Составьте программу вводного инструктажа (учитывая движение погрузчиков)</li>
+                    <li><strong>Ответ ГИТ (5 мин):</strong> На основе текста предписания создайте таблицу мероприятий</li>
+                </ol>
+            `
+        }
+    },
+    {
+        id: 4,
+        title: "Анализ происшествий и СОУТ",
+        description: "Расследование НС методом «5 почему», дерево причин, анализ Near Miss, презентация СОУТ.",
+        duration: "30 мин",
+        slides: [
+            {
+                title: "Метод «5 почему»",
+                content: `
+                    <p style="margin-bottom: 20px;">Последовательное задание вопроса «почему?» для углубления от поверхностной причины к корневой. ИИ помогает не остановиться на первом ответе.</p>
+                    <div class="content-grid">
+                        <div class="content-block">
+                            <p><strong>1.</strong> Произошло падение груза</p>
+                            <p><strong>2.</strong> Почему? — Обрыв стропы</p>
+                            <p><strong>3.</strong> Почему? — Износ троса (превышен срок)</p>
+                        </div>
+                        <div class="content-block">
+                            <p><strong>4.</strong> Почему? — Нет системы учёта сроков эксплуатации СИЗ</p>
+                            <p style="color: var(--warning); margin-top: 15px;"><strong>5. Корневая причина:</strong> Отсутствует регламент планово-предупредительных осмотров</p>
+                        </div>
+                    </div>
+                    <div class="prompt-box">Промпт: «Проведи анализ методом 5 почему для ситуации: [описание]. Не останавливайся на очевидных причинах, ищи системные проблемы»</div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Провести анализ НС: рабочий упал с высоты 2 м при монтаже вентиляции</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> В DeepSeek вводим описание инцидента и просим применить метод «5 почему» с указанием: не останавливаться на очевидных причинах, искать системные проблемы. Указываем контекст: работа на строительных лесах, отсутствие страховочной привязи</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Цепочка из 5 «почему» с корневой причиной (например: отсутствие системы контроля использования СИЗ → нарушение требований инструктажа → отсутствие контроля со стороны прораба)</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">DeepSeek (бесплатно)</span>
+                            <span class="ai-tool-tag">GigaChat (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Дерево причин",
+                content: `
+                    <div class="content-grid">
+                        <div class="content-block">
+                            <h4>Структура анализа НС</h4>
+                            <p><strong>Несчастный случай</strong> → Непосредственные причины → Системные причины → 4 категории:</p>
+                            <ul>
+                                <li>Человек (нарушил)</li>
+                                <li>Оборудование (отказало)</li>
+                                <li>Среда (условия)</li>
+                                <li>Организация (управление)</li>
+                            </ul>
+                        </div>
+                        <div class="content-block">
+                            <h4>Как использовать ИИ</h4>
+                            <ul>
+                                <li>Загрузите описание НС</li>
+                                <li>Попросите построить дерево причин</li>
+                                <li>Запросите мероприятия для каждой ветви</li>
+                                <li>Проверьте полноту анализа</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Построить дерево причин для НС: обрыв троса крана при подъёме груза</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> В YandexGPT загружаем описание инцидента и просим построить дерево причин по 4 категориям: Человек (кто допустил ошибку), Оборудование (что отказало), Среда (условия работы), Организация (управленческие решения)</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Дерево с 4 ветвями, каждая с 2-3 уровнями вложенности. Например: Организация → отсутствие ППР → не проведена оценка рисков → не назначен ответственный за осмотр тросов</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">YandexGPT (бесплатно)</span>
+                            <span class="ai-tool-tag">DeepSeek (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Анализ карточек Near Miss",
+                content: `
+                    <div class="content-grid">
+                        <div class="content-block">
+                            <h4>Топ-3 сценария</h4>
+                            <p>ИИ анализирует частоту и выделяет типичные ситуации: падения, зацепы, осыпи.</p>
+                        </div>
+                        <div class="content-block">
+                            <h4>Корневые причины</h4>
+                            <p>Группировка по системным проблемам: обучение, инструктажи, оборудование.</p>
+                        </div>
+                        <div class="content-block">
+                            <h4>Предиктивность</h4>
+                            <p>Прогнозирование вероятных НС на основе трендов Near Miss.</p>
+                        </div>
+                    </div>
+                    <div class="prompt-box">«Проанализируй список карточек Near Miss за квартал. 1. Выдели топ-3 сценария. 2. Для каждого определи корневую причину методом 5 почему. 3. Сгруппируй по категориям. 4. Предложи 3 системных мероприятия»</div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Проанализировать 20 карточек Near Miss за квартал на строительной площадке</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> В GigaChat загружаем список карточек (без персональных данных) и применяем запрос: «Проанализируй список. 1) Топ-3 сценария по частоте. 2) Корневая причина каждого методом 5 почему. 3) Группировка по категориям (обучение, оборудование, организация). 4) 3 системных мероприятия»</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Отчёт: Топ-3 — падение с высоты (8 случаев), зацепы за арматуру (5), осыпи грунта (4). Корневые причины: отсутствие контроля за СИЗ, неудовлетворительное состояние строительных лесов, нарушение технологии откосов. Мероприятия: усиление контроля, замена лесов, обучение</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">GigaChat (бесплатно)</span>
+                            <span class="ai-tool-tag">DeepSeek (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Презентация по итогам СОУТ",
+                content: `
+                    <div class="content-grid">
+                        <div class="content-block">
+                            <h4>Структура для руководства</h4>
+                            <ul>
+                                <li><strong>Слайд 1:</strong> Резюме — ключевые цифры</li>
+                                <li><strong>Слайд 2:</strong> Риски — классы условий</li>
+                                <li><strong>Слайд 3:</strong> Сравнение с прошлым периодом</li>
+                                <li><strong>Слайд 4:</strong> Мероприятия — приоритеты и бюджет</li>
+                            </ul>
+                        </div>
+                        <div class="content-block">
+                            <h4>Что включает ИИ</h4>
+                            <ul>
+                                <li>Сводка по классам условий труда</li>
+                                <li>Визуализация (текстовые диаграммы)</li>
+                                <li>Сравнительный анализ</li>
+                                <li>Расчёт экономического эффекта</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Подготовить презентацию по итогам СОУТ для совета директоров</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> В DeepSeek загружаем результаты СОУТ (классы условий, количество рабочих мест, выявленные факторы) и просим: 1) Сделать резюме с ключевыми цифрами, 2) Сравнить с прошлым периодом, 3) Рассчитать экономический эффект от мероприятий, 4) Сформировать структуру презентации из 5 слайдов</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Готовая структура презентации с конкретными цифрами: «Класс 3.1 — 15 рабочих мест (-3 за год), Класс 3.2 — 8 (+2). Экономический эффект: снижение страховых взносов на 180 тыс. руб.»</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">DeepSeek (бесплатно)</span>
+                            <span class="ai-tool-tag">YandexGPT (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            }
+        ],
+        practice: {
+            title: "Комплексный анализ НС",
+            task: `
+                <p><strong>Ситуация:</strong> Работник упал с лестницы при работе на высоте 2,5 м. Получил перелом руки. Имеется 3 карточки Near Miss за месяц с похожими ситуациями.</p>
+                <ol>
+                    <li><strong>Метод 5 почему:</strong> Проведите анализ для данного НС</li>
+                    <li><strong>Дерево причин:</strong> Постройте структуру по 4 категориям</li>
+                    <li><strong>Near Miss:</strong> Проанализируйте 3 карточки, выявите системную проблему</li>
+                    <li><strong>Презентация:</strong> Создайте структуру доклада для руководства (3 слайда)</li>
+                </ol>
+            `
+        }
+    },
+    {
+        id: 5,
+        title: "Визуальный ИИ для охраны труда",
+        description: "Генерация изображений СИЗ, схемы эвакуации, плакаты, сценарии видеоинструктажей.",
+        duration: "30 мин",
+        slides: [
+            {
+                title: "Возможности визуального ИИ",
+                content: `
+                    <div class="content-grid">
+                        <div class="content-block" style="text-align: center;">
+                            <div style="font-size: 3rem; margin-bottom: 10px;">🦺</div>
+                            <h4>СИЗ</h4>
+                            <p>Изображения правильного использования средств защиты для плакатов</p>
+                        </div>
+                        <div class="content-block" style="text-align: center;">
+                            <div style="font-size: 3rem; margin-bottom: 10px;">🗺️</div>
+                            <h4>Схемы</h4>
+                            <p>Планы эвакуации, схемы размещения, маршруты движения</p>
+                        </div>
+                        <div class="content-block" style="text-align: center;">
+                            <div style="font-size: 3rem; margin-bottom: 10px;">🎬</div>
+                            <h4>Видео</h4>
+                            <p>Сценарии видеоинструктажей, раскадровки, тексты озвучки</p>
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Создать плакат «Правильное использование СИЗ при сварке»</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> В Kandinsky формулируем промпт: «Техническая иллюстрация: сварщик в полном комплекте СИЗ. Элементы: сварочный щиток, спецодежда из огнестойкой ткани, краги, ботинки. Стиль: технический рисунок, белый фон, подписи на русском»</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Изображение сварщика в полном комплекте СИЗ с подписями элементов, готовое для печати на плакате формата А3</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">Kandinsky (бесплатно)</span>
+                            <span class="ai-tool-tag">Шедеврум (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Генерация изображений СИЗ",
+                content: `
+                    <div class="content-grid">
+                        <div class="content-block">
+                            <h4>Задачи</h4>
+                            <ul>
+                                <li>Плакаты «как правильно надеть»</li>
+                                <li>Сравнение: правильно/неправильно</li>
+                                <li>Иллюстрации для инструкций</li>
+                            </ul>
+                        </div>
+                        <div class="content-block">
+                            <h4>Важно учитывать</h4>
+                            <ul>
+                                <li>ГОСТы на конкретные виды СИЗ</li>
+                                <li>Цветовая кодировка</li>
+                                <li>Специфика отрасли</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="prompt-box">«Создай техническую иллюстрацию: рабочий в полном комплекте СИЗ для сварочных работ. Элементы: сварочный щиток, спецодежда из огнестойкой ткани, краги, ботинки. Стиль: технический рисунок, белый фон, подписи. Соответствие ГОСТ 12.4.238-2013»</div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Создать сравнительные изображения «правильно/неправильно» для работы на высоте</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> В Шедеврум создаём два промпта: 1) «Рабочий на высоте в страховочной привязи, правильно закреплён, каска, страховочный трос привязан к надёжной точке. Стиль: инструктажный плакат» 2) «Рабочий на высоте без страховки, опасная поза, нет каски. Стиль: инструктажный плакат, красный крест»</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Два изображения для плаката сравнения, наглядно демонстрирующих правильное и неправильное поведение</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">Шедеврум (бесплатно)</span>
+                            <span class="ai-tool-tag">Kandinsky (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Сценарии видеоинструктажей",
+                content: `
+                    <div class="content-block">
+                        <h4>Пример: Видеоинструктаж по работе с лестницами</h4>
+                        <ul>
+                            <li><strong>Сцена 1 (10 сек):</strong> Вступление — название темы, важность</li>
+                            <li><strong>Сцена 2 (30 сек):</strong> Опасности — перечень рисков, анимация падений</li>
+                            <li><strong>Сцена 3 (60 сек):</strong> Правила — установка, страховка, угол наклона</li>
+                            <li><strong>Сцена 4 (20 сек):</strong> Проверка знаний — 3 вопроса с вариантами</li>
+                        </ul>
+                    </div>
+                    <div class="prompt-box">«Создай сценарий видеоинструктажа (2 минуты) на тему «Безопасная работа с переносными лестницами». Формат: таблица (таймкод | текст озвучки | визуальный ряд). Требования: начало с инцидента, 3 правила, проверка знаний»</div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Разработать сценарий видеоинструктажа по пожарной безопасности на складе</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> В YandexGPT запрашиваем сценарий: «Видеоинструктаж 3 минуты. Тема: пожарная безопасность на складе. Формат: таблица (таймкод | текст озвучки | визуальный ряд | ответственный за съёмку). Начало: реальный случай пожара. Основная часть: 5 правил (запрет курения, хранение ЛВЖ, проходы, огнетушители, эвакуация). Конец: тест из 3 вопросов»</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Готовый сценарий с таймкодами, текстом для диктора, описанием кадров (план, ракурс) и списком необходимого реквизита</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">YandexGPT (бесплатно)</span>
+                            <span class="ai-tool-tag">DeepSeek (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Инструменты и лучшие практики",
+                content: `
+                    <div class="content-grid">
+                        <div class="content-block">
+                            <h4>Российские инструменты</h4>
+                            <ul>
+                                <li><strong>Kandinsky (Сбер):</strong> технические плакаты, иллюстрации. Полностью бесплатно, без VPN</li>
+                                <li><strong>Шедеврум (Яндекс):</strong> концепты, идеи, быстрая генерация. Бесплатно, без VPN</li>
+                                <li><strong>Leonardo AI:</strong> 150 токенов в день, доступен в России. Хорош для детальных иллюстраций</li>
+                            </ul>
+                        </div>
+                        <div class="content-block">
+                            <h4>Чего избегать</h4>
+                            <ul>
+                                <li>Точные технические схемы без проверки</li>
+                                <li>Планы эвакуации без верификации</li>
+                                <li>Изображения опасных действий</li>
+                                <li>Фото реальных сотрудников</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Создать серию плакатов для цеха по технике безопасности</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> В Kandinsky генерируем 5 плакатов с единым стилем: 1) «Обязательно использование СИЗ», 2) «Запрет на работу без предохранителя», 3) «Порядок действий при аварии», 4) «Правильная подача сигнала тревоги», 5) «Эвакуационные пути». Указываем единый стиль: «Технический плакат, жёлтый фон, чёрные символы, русский текст»</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Серия из 5 плакатов в едином стиле, готовых для печати и размещения в цехе</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">Kandinsky (бесплатно)</span>
+                            <span class="ai-tool-tag">Шедеврум (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            }
+        ],
+        practice: {
+            title: "Создаём визуальные материалы",
+            task: `
+                <p><strong>Ситуация:</strong> Нужно подготовить материалы для инструктажа по работе на высоте (строительные леса, страховочная привязь).</p>
+                <ol>
+                    <li><strong>Изображение (5 мин):</strong> Составьте промпт для генерации иллюстрации «правильное использование страховочной привязи»</li>
+                    <li><strong>Плакат (5 мин):</strong> Опишите структуру плаката «5 шагов безопасной работы на высоте»</li>
+                    <li><strong>Видео (5 мин):</strong> Создайте сценарий 90-секундного видеоинструктажа</li>
+                </ol>
+            `
+        }
+    },
+    {
+        id: 6,
+        title: "Финансы и бюджетирование с ИИ",
+        description: "Анализ коммерческих предложений, расчёт ROI, подготовка бюджета службы охраны труда.",
+        duration: "30 мин",
+        slides: [
+            {
+                title: "Финансовые задачи специалиста ОТ",
+                content: `
+                    <div class="content-grid">
+                        <div class="content-block" style="text-align: center;">
+                            <div style="font-size: 3rem; margin-bottom: 10px;">📋</div>
+                            <h4>Анализ КП</h4>
+                            <p>Сравнение коммерческих предложений на СИЗ, обучение, услуги</p>
+                        </div>
+                        <div class="content-block" style="text-align: center;">
+                            <div style="font-size: 3rem; margin-bottom: 10px;">📊</div>
+                            <h4>Экономическая эффективность</h4>
+                            <p>Расчёт ROI мероприятий по охране труда</p>
+                        </div>
+                        <div class="content-block" style="text-align: center;">
+                            <div style="font-size: 3rem; margin-bottom: 10px;">💰</div>
+                            <h4>Бюджетирование</h4>
+                            <p>Планирование расходов службы ОТ на год</p>
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Сравнить 3 коммерческих предложения на поставку СИЗ</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> В DeepSeek загружаем тексты 3 КП и просим создать сравнительную таблицу: поставщик, стоимость комплекта, срок поставки, наличие сертификатов, условия оплаты, гарантия. Затем просим дать рекомендацию с обоснованием</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Сравнительная таблица с выделением преимуществ каждого предложения и рекомендацией (например: «Поставщик А — лучшая цена, но срок 30 дней; Поставщик Б — дороже на 15%, но срок 7 дней и расширенная гарантия»)</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">DeepSeek (бесплатно)</span>
+                            <span class="ai-tool-tag">GigaChat (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Анализ коммерческих предложений",
+                content: `
+                    <div class="content-grid">
+                        <div class="content-block">
+                            <h4>Что анализировать</h4>
+                            <ul>
+                                <li>Соответствие ТЗ и спецификации</li>
+                                <li>Цена за единицу и общая стоимость</li>
+                                <li>Сроки поставки и условия оплаты</li>
+                                <li>Гарантии, сервис, скрытые расходы</li>
+                            </ul>
+                        </div>
+                        <div class="content-block">
+                            <h4>Риски</h4>
+                            <ul>
+                                <li>Несоответствие заявленным ГОСТам</li>
+                                <li>Отсутствие сертификатов</li>
+                                <li>Нереалистичные сроки</li>
+                                <li>Завышенные цены</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="prompt-box">«Сравни 3 коммерческих предложения на поставку СИЗ [вставить тексты]. Критерии: соответствие спецификации, цена, сроки, сертификаты, условия оплаты. Создай сравнительную таблицу и дай рекомендацию»</div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Проверить обоснованность цены на услуги по проведению СОУТ</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> В YandexGPT загружаем КП на СОУТ и просим: 1) Выделить стоимость каждого этапа, 2) Сравнить со среднерыночными ценами, 3) Проверить наличие всех обязательных пунктов (осмотр, измерения, заключение), 4) Выявить скрытые расходы</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Анализ: «Стоимость этапа 1 (осмотр) — 15 тыс. (рыночная 12-18 тыс.), этап 2 (измерения) — 45 тыс. (завышено на 20% по сравнению с рынком). Скрытый расход: повторные измерения оплачиваются отдельно»</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">YandexGPT (бесплатно)</span>
+                            <span class="ai-tool-tag">DeepSeek (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Расчёт экономической эффективности",
+                content: `
+                    <div class="content-block">
+                        <h4>Пример: Внедрение автоматической линии</h4>
+                        <div style="margin: 15px 0;">
+                            <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); color: var(--text-secondary);">
+                                <span>Затраты на внедрение</span><span>2 500 000 ₽</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); color: var(--text-secondary);">
+                                <span>Экономия на ФОТ (год)</span><span>+ 800 000 ₽</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); color: var(--text-secondary);">
+                                <span>Снижение травматизма</span><span>+ 300 000 ₽</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); color: var(--text-secondary);">
+                                <span>Снижение страховых взносов</span><span>+ 150 000 ₽</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 10px 0; color: var(--accent); font-weight: 700; font-size: 1.1rem;">
+                                <span>Срок окупаемости</span><span>2 года</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="highlight-box">💡 Промпт: «Рассчитай экономическую эффективность внедрения [мероприятие]. Учти: затраты на внедрение, годовую экономию, снижение рисков. Представь в виде таблицы»</div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Рассчитать ROI внедрения системы видеонаблюдения на складе для контроля СИЗ</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> В GigaChat вводим данные: стоимость системы (350 тыс.), количество камер (12), зоны контроля (5), текущий уровень травматизма (3 случая/год), средняя стоимость НС (180 тыс.). Просим рассчитать ROI за 3 года</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Расчёт: Год 1: затраты 350 тыс., экономия 0. Год 2: экономия 180 тыс. (1 предотвращённый случай). Год 3: экономия 360 тыс. ROI за 3 года: 54%. Окупаемость: 23 месяца</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">GigaChat (бесплатно)</span>
+                            <span class="ai-tool-tag">DeepSeek (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Бюджет службы охраны труда",
+                content: `
+                    <div class="content-grid">
+                        <div class="content-block" style="text-align: center;">
+                            <div style="font-size: 2.5rem; color: var(--accent); font-weight: 800;">40%</div>
+                            <h4>СИЗ</h4>
+                            <p style="font-size: 0.9rem;">Спецодежда, средства защиты</p>
+                        </div>
+                        <div class="content-block" style="text-align: center;">
+                            <div style="font-size: 2.5rem; color: var(--accent); font-weight: 800;">25%</div>
+                            <h4>Обучение</h4>
+                            <p style="font-size: 0.9rem;">Курсы, инструктажи, аттестация</p>
+                        </div>
+                        <div class="content-block" style="text-align: center;">
+                            <div style="font-size: 2.5rem; color: var(--accent); font-weight: 800;">20%</div>
+                            <h4>Мероприятия</h4>
+                            <p style="font-size: 0.9rem;">Улучшение условий, ремонт</p>
+                        </div>
+                        <div class="content-block" style="text-align: center;">
+                            <div style="font-size: 2.5rem; color: var(--accent); font-weight: 800;">15%</div>
+                            <h4>Прочее</h4>
+                            <p style="font-size: 0.9rem;">Аудиты, экспертизы, ПО</p>
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Составить бюджет службы ОТ на год с учётом планируемого внедрения СУОТ</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> В DeepSeek вводим исходные данные: численность (120 чел.), отрасль (производство), текущий бюджет (850 тыс.), планируемые мероприятия (СУОТ, замена СИЗ, обучение). Просим распределить бюджет по статьям с обоснованием</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Детальный бюджет: СИЗ — 420 тыс. (спецодежда 180, средства защиты 240), Обучение — 280 тыс. (вводный инструктаж 60, повторный 40, целевой 120, аттестация 60), Мероприятия — 350 тыс. (СУОТ 200, ремонт помещений 150)</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">DeepSeek (бесплатно)</span>
+                            <span class="ai-tool-tag">GigaChat (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            }
+        ],
+        practice: {
+            title: "Финансовый анализ",
+            task: `
+                <p><strong>Ситуация:</strong> Компания планирует внедрение СУОТ. Получены 2 КП от консалтинговых компаний.</p>
+                <ol>
+                    <li><strong>Анализ КП (5 мин):</strong> Сравните 2 предложения по критериям: стоимость, сроки, объём работ, опыт в отрасли</li>
+                    <li><strong>ROI (5 мин):</strong> Рассчитайте окупаемость внедрения СУОТ (снижение травматизма, штрафов, страховых взносов)</li>
+                    <li><strong>Бюджет (5 мин):</strong> Составьте структуру годового бюджета ОТ с учётом внедрения СУОТ</li>
+                </ol>
+            `
+        }
+    },
+    {
+        id: 7,
+        title: "Личная система ИИ-помощника",
+        description: "Интеграция ИИ в ежедневную работу, сборка ИИ-стека, готовая библиотека промптов.",
+        duration: "30 мин",
+        slides: [
+            {
+                title: "Интеграция в ежедневную работу",
+                content: `
+                    <div class="content-grid">
+                        <div class="content-block" style="text-align: center;">
+                            <div style="font-size: 2.5rem; margin-bottom: 10px;">🌅</div>
+                            <h4>Утро</h4>
+                            <p>Планирование дня с ИИ. Проверка почты, календаря, приоритетов.</p>
+                        </div>
+                        <div class="content-block" style="text-align: center;">
+                            <div style="font-size: 2.5rem; margin-bottom: 10px;">⚡</div>
+                            <h4>День</h4>
+                            <p>Оперативная работа. Документы, консультации, анализ.</p>
+                        </div>
+                        <div class="content-block" style="text-align: center;">
+                            <div style="font-size: 2.5rem; margin-bottom: 10px;">📊</div>
+                            <h4>Вечер</h4>
+                            <p>Аналитика. Отчёты, планы, подготовка к следующему дню.</p>
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Спланировать рабочую неделю специалиста по ОТ</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> В GigaChat вводим список задач на неделю: проверка СИЗ на складе, подготовка отчёта по НС, проведение инструктажа, встреча с руководством, обновление документов. Просим составить оптимальный план с учётом приоритетов</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Распределение задач по дням с учётом срочности: Пн — инструктаж (плановый), Вт — проверка СИЗ, Ср — подготовка отчёта, Чт — встреча с руководством, Пт — обновление документов. Плюс напоминания о дедлайнах</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">GigaChat (бесплатно)</span>
+                            <span class="ai-tool-tag">YandexGPT (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "ИИ-стек специалиста ОТ",
+                content: `
+                    <div class="content-grid">
+                        <div class="content-block">
+                            <h4>Текст и анализ</h4>
+                            <p><strong>GigaChat</strong> — документы, консультации (бесплатно, Сбер)</p>
+                            <p><strong>YandexGPT</strong> — работа с русскими нормативами (бесплатно, Яндекс)</p>
+                            <p><strong>DeepSeek</strong> — глубокий анализ, код, логика (бесплатно, без VPN)</p>
+                        </div>
+                        <div class="content-block">
+                            <h4>Визуал</h4>
+                            <p><strong>Kandinsky</strong> — плакаты, схемы (бесплатно, Сбер, без VPN)</p>
+                            <p><strong>Шедеврум</strong> — концепты, идеи (бесплатно, Яндекс, без VPN)</p>
+                            <p><strong>Leonardo AI</strong> — детальные иллюстрации (150 токенов/день, без VPN)</p>
+                        </div>
+                        <div class="content-block">
+                            <h4>Данные</h4>
+                            <p><strong>Excel + ИИ</strong> — таблицы, расчёты</p>
+                            <p><strong>Google Таблицы</strong> — совместная работа</p>
+                        </div>
+                        <div class="content-block">
+                            <h4>Агрегаторы</h4>
+                            <p><strong>Study24.ai</strong> — доступ к GPT, Claude, Midjourney (бесплатный старт)</p>
+                            <p><strong>GoGPT</strong> — 10 бесплатных запросов/день</p>
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Подготовить комплексный отчёт для руководства: текст + визуал + расчёты</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> Используем связку: 1) GigaChat — текст отчёта, 2) DeepSeek — анализ данных и расчёты, 3) Kandinsky — иллюстрации и диаграммы, 4) Excel — финальная таблица с цифрами</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Полноценный отчёт с текстовой частью, графиками, расчётами экономического эффекта и визуальными материалами, готовый к презентации</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">GigaChat (бесплатно)</span>
+                            <span class="ai-tool-tag">DeepSeek (бесплатно)</span>
+                            <span class="ai-tool-tag">Kandinsky (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Библиотека промптов",
+                content: `
+                    <div class="content-grid">
+                        <div class="content-block">
+                            <h4>📄 Документы</h4>
+                            <p style="font-size: 0.9rem;">Инструкция по ОТ, Программа инструктажа, Приказ о комиссии, Положение о СУОТ</p>
+                        </div>
+                        <div class="content-block">
+                            <h4>🔍 Анализ</h4>
+                            <p style="font-size: 0.9rem;">5 почему, Дерево причин, Near Miss, СОУТ презентация, Анализ КП</p>
+                        </div>
+                        <div class="content-block">
+                            <h4>💰 Финансы</h4>
+                            <p style="font-size: 0.9rem;">Бюджет ОТ, ROI мероприятий, Сравнение КП, Расчёт СИЗ</p>
+                        </div>
+                        <div class="content-block">
+                            <h4>🎬 Визуал</h4>
+                            <p style="font-size: 0.9rem;">Сценарий видео, Плакат СИЗ, Схема эвакуации, Презентация</p>
+                        </div>
+                    </div>
+                    <div class="highlight-box">💡 Храните промпты в облачном документе с тегами и примерами результатов. Обновляйте по мере изменения нормативов.</div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Создать шаблонный промпт для быстрого составления приказов</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> В YandexGPT формулируем универсальный промпт: «Роль: Специалист по кадрам. Задача: Составить приказ о [тема]. Контекст: [детали]. Структура: 1. Основание, 2. Приказываю, 3. Ответственные, 4. Контроль. Барьер: соответствие ТК РФ»</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Шаблон, который можно сохранить в библиотеке и использовать для любых приказов, просто меняя [тема] и [детали]</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">YandexGPT (бесплатно)</span>
+                            <span class="ai-tool-tag">GigaChat (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Золотое правило",
+                content: `
+                    <div class="content-block" style="text-align: center; padding: 40px; background: rgba(100, 255, 218, 0.05); border-color: rgba(100, 255, 218, 0.3);">
+                        <div style="font-size: 4rem; margin-bottom: 20px;">🎯</div>
+                        <h3 style="font-size: 1.5rem; margin-bottom: 20px;">ИИ — усилитель вашей компетенции, не замена</h3>
+                        <p style="font-size: 1.1rem; color: var(--text);">Лучший результат достигается при сочетании скорости ИИ и экспертизы специалиста.</p>
+                    </div>
+                    <div class="content-grid" style="margin-top: 20px;">
+                        <div class="content-block">
+                            <h4>✅ Делайте</h4>
+                            <ul>
+                                <li>Проверяйте каждый результат</li>
+                                <li>Сохраняйте успешные промпты</li>
+                                <li>Обучайте коллег</li>
+                                <li>Обновляйте знания</li>
+                            </ul>
+                        </div>
+                        <div class="content-block">
+                            <h4>❌ Не делайте</h4>
+                            <ul>
+                                <li>Слепо доверяйте ИИ</li>
+                                <li>Загружайте конфиденциальное</li>
+                                <li>Заменяйте экспертизу полностью</li>
+                                <li>Игнорируйте контекст</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>📋 Пример использования</h4>
+                        <div class="task-desc"><strong>Задача:</strong> Проверить готовый ИИ-документ перед утверждением руководством</div>
+                        <div class="action-desc"><strong>Что делаем:</strong> После генерации инструкции в GigaChat: 1) Сверяем нормативные ссылки с официальными источниками, 2) Проверяем соответствие специфике предприятия, 3) Уточняем сроки и ответственных, 4) Проверяем на конфиденциальность</div>
+                        <div class="result-desc"><strong>Что получим:</strong> Документ, прошедший экспертную проверку, готовый к утверждению и применению. Экономия времени — 70%, но контроль качества — 100%</div>
+                        <div style="margin-top: 15px;">
+                            <span class="ai-tool-tag">GigaChat (бесплатно)</span>
+                            <span class="ai-tool-tag">YandexGPT (бесплатно)</span>
+                        </div>
+                    </div>
+                `
+            }
+        ],
+        practice: {
+            title: "Сборка личного ИИ-стека",
+            task: `
+                <p><strong>Финальный проект:</strong> создайте свою систему работы с ИИ.</p>
+                <ol>
+                    <li><strong>Аудит (5 мин):</strong> Определите 3 повторяющиеся задачи, которые занимают больше всего времени</li>
+                    <li><strong>Выбор инструментов (5 мин):</strong> Для каждой задачи выберите подходящий ИИ-инструмент</li>
+                    <li><strong>Шаблоны (5 мин):</strong> Создайте 2 готовых промпта под ваши типовые ситуации</li>
+                    <li><strong>План внедрения (5 мин):</strong> Определите первые шаги на ближайшую неделю</li>
+                </ol>
+            `
+        }
+    }
+];
+
+// ==========================================
+// STATE MANAGEMENT
+// ==========================================
+let currentLessonId = null;
+let currentSlideIndex = 0;
+
+function getProgress() {
+    const saved = localStorage.getItem('iiot_progress');
+    return saved ? JSON.parse(saved) : { completedLessons: [], lessonAnswers: {} };
+}
+
+function saveProgress(progress) {
+    localStorage.setItem('iiot_progress', JSON.stringify(progress));
+}
+
+function isLessonAvailable(lessonId) {
+    if (lessonId === 1) return true;
+    const progress = getProgress();
+    return progress.completedLessons.includes(lessonId - 1);
+}
+
+function isLessonCompleted(lessonId) {
+    const progress = getProgress();
+    return progress.completedLessons.includes(lessonId);
+}
+
+// ==========================================
+// HOME PAGE
+// ==========================================
+function renderHome() {
+    const progress = getProgress();
+    const totalLessons = lessonsData.length;
+    const completedCount = progress.completedLessons.length;
+    const percent = Math.round((completedCount / totalLessons) * 100);
+
+    document.getElementById('globalProgress').style.width = percent + '%';
+    document.getElementById('globalProgressText').textContent = percent + '%';
+
+    const grid = document.getElementById('lessonsGrid');
+    grid.innerHTML = lessonsData.map(lesson => {
+        const completed = isLessonCompleted(lesson.id);
+        const available = isLessonAvailable(lesson.id);
+        const statusClass = completed ? 'completed' : (available ? '' : 'locked');
+        const statusBadge = completed 
+            ? '<span class="lesson-status status-completed">✓ Пройден</span>'
+            : (available 
+                ? '<span class="lesson-status status-available">▶ Доступен</span>'
+                : '<span class="lesson-status status-locked">🔒 Заблокирован</span>');
+
+        return `
+            <div class="lesson-card ${statusClass}" onclick="openLesson(${lesson.id})">
+                <div class="lesson-number">${lesson.id}</div>
+                ${statusBadge}
+                <h3>${lesson.title}</h3>
+                <p>${lesson.description}</p>
+                <div class="lesson-meta">
+                    <span>⏱ ${lesson.duration}</span>
+                    <span>📄 ${lesson.slides.length} слайдов</span>
+                    <span>✏️ Практика</span>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function openLesson(lessonId) {
+    if (!isLessonAvailable(lessonId)) {
+        showToast('Чтобы открыть этот урок, полностью изучите предыдущий урок и выполните практическое задание.', 'error');
+        return;
+    }
+
+    currentLessonId = lessonId;
+    currentSlideIndex = 0;
+    const lesson = lessonsData.find(l => l.id === lessonId);
+
+    // Update UI
+    document.getElementById('homePage').classList.add('hidden');
+    document.getElementById('finalPage').classList.remove('active');
+    document.getElementById('lessonPage').classList.add('active');
+    document.getElementById('lessonTitleBar').textContent = `Урок ${lessonId}: ${lesson.title}`;
+
+    // Load saved answer if exists
+    const progress = getProgress();
+    const savedAnswer = progress.lessonAnswers[lessonId] || '';
+    document.getElementById('practiceAnswer').value = savedAnswer;
+
+    renderSlides();
+    updateLessonProgress();
+    window.scrollTo(0, 0);
+}
+
+function goHome() {
+    document.getElementById('lessonPage').classList.remove('active');
+    document.getElementById('homePage').classList.remove('hidden');
+    document.getElementById('finalPage').classList.remove('active');
+    renderHome();
+    window.scrollTo(0, 0);
+}
+
+// ==========================================
+// SLIDES NAVIGATION
+// ==========================================
+function renderSlides() {
+    const lesson = lessonsData.find(l => l.id === currentLessonId);
+    const container = document.getElementById('slideContainer');
+
+    container.innerHTML = lesson.slides.map((slide, idx) => `
+        <div class="slide ${idx === 0 ? 'active' : ''}" data-slide="${idx}">
+            <h2>${slide.title}</h2>
+            ${slide.content}
+        </div>
+    `).join('');
+
+    // Setup practice section
+    document.getElementById('practiceTaskBox').innerHTML = `
+        <h4>${lesson.practice.title}</h4>
+        ${lesson.practice.task}
+    `;
+
+    updateNavButtons();
+}
+
+function changeSlide(direction) {
+    const lesson = lessonsData.find(l => l.id === currentLessonId);
+    const totalSlides = lesson.slides.length;
+
+    const newIndex = currentSlideIndex + direction;
+
+    // Hide current
+    document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+    document.getElementById('practiceSection').classList.remove('active');
+
+    if (newIndex >= 0 && newIndex < totalSlides) {
+        currentSlideIndex = newIndex;
+        document.querySelector(`[data-slide="${currentSlideIndex}"]`).classList.add('active');
+    } else if (newIndex === totalSlides) {
+        // Show practice
+        document.getElementById('practiceSection').classList.add('active');
+        currentSlideIndex = totalSlides;
+    }
+
+    updateNavButtons();
+    updateLessonProgress();
+    window.scrollTo(0, 0);
+}
+
+function updateNavButtons() {
+    const lesson = lessonsData.find(l => l.id === currentLessonId);
+    const totalSlides = lesson.slides.length;
+    const prevBtn = document.getElementById('prevSlideBtn');
+    const nextBtn = document.getElementById('nextSlideBtn');
+
+    prevBtn.disabled = currentSlideIndex === 0;
+
+    if (currentSlideIndex === totalSlides) {
+        // On practice page
+        nextBtn.textContent = 'Вперёд →';
+        nextBtn.disabled = true;
+    } else if (currentSlideIndex === totalSlides - 1) {
+        nextBtn.textContent = 'К практике →';
+        nextBtn.disabled = false;
+    } else {
+        nextBtn.textContent = 'Вперёд →';
+        nextBtn.disabled = false;
+    }
+}
+
+function updateLessonProgress() {
+    const lesson = lessonsData.find(l => l.id === currentLessonId);
+    const total = lesson.slides.length + 1; // +1 for practice
+    const current = currentSlideIndex + 1;
+    const percent = Math.round((current / total) * 100);
+
+    document.getElementById('lessonProgressFill').style.width = percent + '%';
+    document.getElementById('lessonProgressText').textContent = `${Math.min(current, total)}/${total}`;
+}
+
+// ==========================================
+// PRACTICE SUBMISSION
+// ==========================================
+function submitPractice() {
+    const answer = document.getElementById('practiceAnswer').value.trim();
+
+    if (!answer || answer.length < 50) {
+        showToast('Пожалуйста, выполните практическое задание и вставьте результат (минимум 50 символов).', 'error');
+        return;
+    }
+
+    const progress = getProgress();
+
+    if (!progress.completedLessons.includes(currentLessonId)) {
+        progress.completedLessons.push(currentLessonId);
+    }
+    progress.lessonAnswers[currentLessonId] = answer;
+    saveProgress(progress);
+
+    showToast('Урок завершён! Отличная работа!', 'success');
+
+    // Check if all completed
+    if (progress.completedLessons.length === lessonsData.length) {
+        setTimeout(() => {
+            showFinalPage();
+        }, 1500);
+    } else {
+        setTimeout(() => {
+            goHome();
+        }, 1000);
+    }
+}
+
+// ==========================================
+// FINAL PAGE
+// ==========================================
+function showFinalPage() {
+    document.getElementById('lessonPage').classList.remove('active');
+    document.getElementById('homePage').classList.add('hidden');
+    document.getElementById('finalPage').classList.add('active');
+    createConfetti();
+}
+
+function createConfetti() {
+    const container = document.getElementById('confettiContainer');
+    const colors = ['#64ffda', '#ff7730', '#2ed573', '#a8b2d1', '#ffffff'];
+
+    for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        confetti.style.animationDelay = Math.random() * 2 + 's';
+        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+        container.appendChild(confetti);
+    }
+}
+
+// ==========================================
+// TOAST
+// ==========================================
+function showToast(message, type = 'error') {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.className = 'toast show ' + type;
+
+    setTimeout(() => {
+        toast.classList.remove('show');
+    }, 4000);
+}
+
+// ==========================================
+// INIT
+// ==========================================
+document.addEventListener('keydown', (e) => {
+    if (document.getElementById('lessonPage').classList.contains('active')) {
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+            changeSlide(1);
+        } else if (e.key === 'ArrowLeft') {
+            changeSlide(-1);
+        }
+    }
+});
+
+// Prevent space from scrolling when in lesson
+window.addEventListener('keydown', (e) => {
+    if (e.key === ' ' && document.getElementById('lessonPage').classList.contains('active')) {
+        e.preventDefault();
+        changeSlide(1);
+    }
+});
+
+renderHome();
+</script>
+
+</body>
+</html>
